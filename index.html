@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- font type (inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- css link -->
+    <link rel="stylesheet" href="style.css">
+    <!-- iconst link (by bootstrap)-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login and signup</title>
+</head>
+
+<body style="overflow: hidden;">
+
+    <!-- center, background -->
+    <div class="container background d-flex justify-content-between"
+        style="gap: 90px; background-color: #ffffff; height: auto; width: 875px; border: 1px solid #6FA8DCC7; box-shadow: 0px 0px 40px 20px #6FA8DC2E; border-radius: 10px; margin: 107px 245px;">
+
+        <!--login container-->
+        <div class=" left-container h-100 w-50 d-flex justify-content-center align-items-center flex-column">
+            <!--display off container-->
+            <div class="h-100 w-100">
+                <form class="login-form d-flex align-items-center flex-column h-100 w-100">
+                    <h1 class="fw-bold">Login</h1>
+                    <!-- email input -->
+                    <span class="txt-ajustment fw-bold w-100">Email
+                        <input type="email" class="form-control email w-100" placeholder="exemple@gmail.com" required>
+                    </span>
+                    <!-- password input -->
+                    <div class="m-3 w-100">
+                        <!-- password label -->
+                        <span class="txt-ajustment fw-bold h-100">Password</span>
+                        <!-- password input -->
+                        <div class="position-relative w-100 ">
+                            <input type="password" class="form-control password h-100" placeholder="Enter your password"
+                                required>
+                            <!-- hiden password svg -->
+                            <span class="form-eye position-absolute top-50 end-0 translate-middle-y me-3"
+                                style="cursor:pointer;">
+                                <i class="bi-eye-slash fs-5"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <!--remember me and forger password-->
+
+                    <div class="remember-and-password-recovery d-flex w-100 justify-content-between"
+                        style="margin-top: -10px; margin-bottom: 20px;">
+                        <!--remember-me-->
+                        <span class="remember-me-span">
+                            <input type="checkbox" class="remember-me-checkbox">
+                            Remember me
+                        </span>
+                        <!--recovery password-->
+                        <a href="#" class="password-recovery">Forget your Password ?</a>
+                    </div>
+                    <!--submit button-->
+                    <button type="submit" class="login-button-submit">Login</button>
+
+                    <!--loggin and another loggin ways separator-->
+                    <div class="separator" style="margin-bottom: 40px;">
+                        Or continue with
+                    </div>
+
+                    <!-- social media login -->
+                    <div class="social-login d-flex align-items-center ">
+                        <button type="button" class="login-button">
+                            <img class="login-logo google-login" src="./images/google-logo.svg">
+                        </button>
+                        <button type="button" class="login-button">
+                            <img class="login-logo apple-login" src="./images/apple-logo.svg">
+                        </button>
+                        <button type="button" class="login-button">
+                            <img class="login-logo github-login" src="./images/github-logo.svg">
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+        <!--signup container-->
+        <div class="right-container h-100 w-50 d-flex justify-content-center align-items-center flex-column">
+            <!--display off container-->
+            <div class="h-100 w-100">
+                <!--sign up form-->
+                <form class="login-form d-flex align-items-center flex-column h-100 w-100">
+                    <h1 class="fw-bold">Sign Up</h1>
+                    <!-- email input -->
+                    <span class="txt-ajustment fw-bold w-100">Email
+                        <input type="email" class="form-control email w-100" placeholder="exemple@gmail.com" required>
+                    </span>
+                    <!-- password div -->
+                    <div class="m-3 w-100">
+                        <!-- password label -->
+                        <span class="txt-ajustment fw-bold h-100">Password</span>
+                        <!-- password input -->
+                        <div class="position-relative w-100 ">
+                            <input type="password" class="form-control password h-100" placeholder="Enter your password"
+                                required>
+                            <!-- hiden and show password svg -->
+                            <span class="form-eye position-absolute top-50 end-0 translate-middle-y me-3"
+                                style="cursor:pointer;">
+                                <!--eye svg (to switch to show svg use bi-eye)-->
+                                <i class="bi-eye-slash fs-5"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <!--password confirmation div-->
+                    <div class="w-100">
+                        <!-- password label -->
+                        <span class="txt-ajustment fw-bold h-100">Confirm Password</span>
+                        <!-- password input -->
+                        <div class="position-relative w-100 ">
+                            <input type="password" class="form-control password h-100"
+                                placeholder="Confirm your password" required>
+                            <!-- hiden and show password svg -->
+                            <span class="form-eye position-absolute top-50 end-0 translate-middle-y me-3"
+                                style="cursor:pointer;">
+                                <!-- eye svg (to switch to show svg use bi-eye)-->
+                                <i class="bi-eye-slash fs-5"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <!--submit button-->
+                    <button type="submit" class="login-button-submit" style="margin-top: 60px;">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
