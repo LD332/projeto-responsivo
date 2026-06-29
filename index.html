@@ -21,21 +21,20 @@
     <title>Login and signup</title>
 </head>
 
-<body style="overflow: hidden;">
-
+<body>
     <!-- center, background -->
-    <div class="container background d-flex justify-content-between"
-        style="gap: 90px; background-color: #ffffff; height: auto; width: 875px; border: 1px solid #6FA8DCC7; box-shadow: 0px 0px 40px 20px #6FA8DC2E; border-radius: 10px; margin: 107px 245px;">
+    <div class="container background  position-relative"
+        style=" top: 25%; bottom: 25%; overflow: hidden; background-color: #ffffff; height: 554px; width: 875px; border: 1px solid #6FA8DCC7; box-shadow: 0px 0px 40px 20px #6FA8DC2E; border-radius: 10px; ">
 
         <!--login container-->
-        <div class=" left-container h-100 w-50 d-flex justify-content-center align-items-center flex-column">
+        <div class="left-container position-absolute d-flex justify-content-center align-items-center flex-column">
             <!--display off container-->
             <div class="h-100 w-100">
                 <form class="login-form d-flex align-items-center flex-column h-100 w-100">
                     <h1 class="fw-bold">Login</h1>
                     <!-- email input -->
                     <span class="txt-ajustment fw-bold w-100">Email
-                        <input type="email" class="form-control email w-100" placeholder="exemple@gmail.com" required>
+                        <input type="email" class="form-control email w-100" placeholder="exemple@gmail.com">
                     </span>
                     <!-- password input -->
                     <div class="m-3 w-100">
@@ -43,8 +42,8 @@
                         <span class="txt-ajustment fw-bold h-100">Password</span>
                         <!-- password input -->
                         <div class="position-relative w-100 ">
-                            <input type="password" class="form-control password h-100" placeholder="Enter your password"
-                                required>
+                            <input type="password" class="form-control password h-100"
+                                placeholder="Enter your password">
                             <!-- hiden password svg -->
                             <span class="form-eye position-absolute top-50 end-0 translate-middle-y me-3"
                                 style="cursor:pointer;">
@@ -89,7 +88,7 @@
             </div>
         </div>
         <!--signup container-->
-        <div class="right-container h-100 w-50 d-flex justify-content-center align-items-center flex-column">
+        <div class="right-container position-absolute d-flex justify-content-center align-items-center flex-column">
             <!--display off container-->
             <div class="h-100 w-100">
                 <!--sign up form-->
@@ -97,16 +96,16 @@
                     <h1 class="fw-bold">Sign Up</h1>
                     <!-- email input -->
                     <span class="txt-ajustment fw-bold w-100">Email
-                        <input type="email" class="form-control email w-100" placeholder="exemple@gmail.com" required>
+                        <input type="email" class="form-control email w-100" placeholder="exemple@gmail.com">
                     </span>
                     <!-- password div -->
-                    <div class="m-3 w-100">
+                    <div class="m-3 w-100 pass_word_div position-relative">
                         <!-- password label -->
                         <span class="txt-ajustment fw-bold h-100">Password</span>
                         <!-- password input -->
                         <div class="position-relative w-100 ">
-                            <input type="password" class="form-control password h-100" placeholder="Enter your password"
-                                required>
+                            <input type="password" class="form-control password h-100"
+                                placeholder="Enter your password">
                             <!-- hiden and show password svg -->
                             <span class="form-eye position-absolute top-50 end-0 translate-middle-y me-3"
                                 style="cursor:pointer;">
@@ -114,15 +113,29 @@
                                 <i class="bi-eye-slash fs-5"></i>
                             </span>
                         </div>
+                        <div class="password-requieriments off">
+
+                            <p>Password must contain:</p>
+
+                            <ul>
+                                <li class="req-length">At least 8 characters</li>
+                                <li class="req-uppercase">One uppercase letter (A–Z)</li>
+                                <li class="req-lowercase">One lowercase letter (a–z)</li>
+                                <li class="req-number">One number (0–9)</li>
+                                <li class="req-special">One special character (!@#$%^&*?_-)</li>
+                            </ul>
+
+                        </div>
+
                     </div>
                     <!--password confirmation div-->
-                    <div class="w-100">
+                    <div class="w-100 password_confirmation-div">
                         <!-- password label -->
                         <span class="txt-ajustment fw-bold h-100">Confirm Password</span>
                         <!-- password input -->
                         <div class="position-relative w-100 ">
                             <input type="password" class="form-control password h-100"
-                                placeholder="Confirm your password" required>
+                                placeholder="Confirm your password">
                             <!-- hiden and show password svg -->
                             <span class="form-eye position-absolute top-50 end-0 translate-middle-y me-3"
                                 style="cursor:pointer;">
@@ -132,11 +145,33 @@
                         </div>
                     </div>
                     <!--submit button-->
-                    <button type="submit" class="login-button-submit" style="margin-top: 60px;">Login</button>
+                    <button type="submit" class="login-button-submit" style="margin-top: 60px;">Sign Up</button>
                 </form>
             </div>
         </div>
+        <div class="blue-container h-100 w-50 position-relative ">
+            <!--Signup div-->
+            <div class="blue-div-options signup-section w-100 h-100 d-flex flex-column align-items-center  off">
+                <img class="light-theme img-blue-box" src="./images/logo dark theme.png">
+                <p class="button-info" style="color: #fff;">if you dont have an acount</p>
+                <button class="blue-div-button signup-button-blue-box">Sign Up</button>
+            </div>
+            <!--Login div-->
+            <div class="blue-div-options login-section w-100 h-100 d-flex flex-column align-items-center">
+                <img class="light-theme img-blue-box" src="./images/logo dark theme.png">
+                <p class="button-info" style="color: #fff;"> Lorem ipsum dolor sit, amet consectetur adipisicing
+                    elit.
+                    Odit doloremque laudantium distinctio delectus consequuntur quia culpa </p>
+                <a class="learn-more-link">Learn More.</a>
+                <p class="loggin-text" style="color: #fff; padding-top: 20px;">Already have an account?</p>
+                <button class="blue-div-button login-button-blue-box">Login</button>
+            </div>
+
+        </div>
     </div>
+
+
+
 
     <script src="index.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
