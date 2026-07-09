@@ -24,7 +24,7 @@
 <body>
     <!-- center, background -->
     <div class="container background  position-relative"
-        style=" top: 25%; bottom: 25%; overflow: hidden; background-color: #ffffff; height: 554px; width: 875px; border: 1px solid #6FA8DCC7; box-shadow: 0px 0px 40px 20px #6FA8DC2E; border-radius: 10px; ">
+        style=" top:50%; transform: translateY(-50%); overflow: hidden; background-color: #ffffff; height: 554px; width: 875px; border: 1px solid #6FA8DCC7; box-shadow: 0px 0px 40px 20px #6FA8DC2E; border-radius: 10px; ">
 
         <!--login container-->
         <div class="left-container position-absolute d-flex justify-content-center align-items-center flex-column">
@@ -42,12 +42,12 @@
                         <span class="txt-ajustment fw-bold h-100">Password</span>
                         <!-- password input -->
                         <div class="position-relative w-100 ">
-                            <input type="password" class="form-control password h-100"
+                            <input type="password" class="form-control password h-100 login-password"
                                 placeholder="Enter your password">
                             <!-- hiden password svg -->
                             <span class="form-eye position-absolute top-50 end-0 translate-middle-y me-3"
                                 style="cursor:pointer;">
-                                <i class="bi-eye-slash fs-5"></i>
+                                <i class="bi-eye-slash fs-5 login-eye"></i>
                             </span>
                         </div>
                     </div>
@@ -73,13 +73,13 @@
 
                     <!-- social media login -->
                     <div class="social-login d-flex align-items-center ">
-                        <button type="button" class="login-button">
+                        <button type="button" class="login-button alternative-login">
                             <img class="login-logo google-login" src="./images/google-logo.svg">
                         </button>
-                        <button type="button" class="login-button">
+                        <button type="button" class="apple-button alternative-login">
                             <img class="login-logo apple-login" src="./images/apple-logo.svg">
                         </button>
-                        <button type="button" class="login-button">
+                        <button type="button" class="github-button alternative-login">
                             <img class="login-logo github-login" src="./images/github-logo.svg">
                         </button>
                     </div>
@@ -104,13 +104,13 @@
                         <span class="txt-ajustment fw-bold h-100">Password</span>
                         <!-- password input -->
                         <div class="position-relative w-100 ">
-                            <input type="password" class="form-control password h-100"
+                            <input type="password" class="form-control password h-100 signup-password"
                                 placeholder="Enter your password">
                             <!-- hiden and show password svg -->
                             <span class="form-eye position-absolute top-50 end-0 translate-middle-y me-3"
                                 style="cursor:pointer;">
                                 <!--eye svg (to switch to show svg use bi-eye)-->
-                                <i class="bi-eye-slash fs-5"></i>
+                                <i class="bi-eye-slash fs-5 signup-password-eye"></i>
                             </span>
                         </div>
                         <div class="password-requieriments off">
@@ -134,13 +134,13 @@
                         <span class="txt-ajustment fw-bold h-100">Confirm Password</span>
                         <!-- password input -->
                         <div class="position-relative w-100 ">
-                            <input type="password" class="form-control password h-100"
+                            <input type="password" class="form-control password h-100 signup-confirm-password"
                                 placeholder="Confirm your password">
                             <!-- hiden and show password svg -->
                             <span class="form-eye position-absolute top-50 end-0 translate-middle-y me-3"
                                 style="cursor:pointer;">
                                 <!-- eye svg (to switch to show svg use bi-eye)-->
-                                <i class="bi-eye-slash fs-5"></i>
+                                <i class="bi-eye-slash fs-5 signup-confirm-password-eye"></i>
                             </span>
                         </div>
                     </div>
@@ -151,7 +151,7 @@
         </div>
         <div class="blue-container h-100 w-50 position-relative ">
             <!--Signup div-->
-            <div class="blue-div-options signup-section w-100 h-100 d-flex flex-column align-items-center  off">
+            <div class="blue-div-options signup-section w-100 h-100 d-flex flex-column align-items-center off">
                 <img class="light-theme img-blue-box" src="./images/logo dark theme.png">
                 <p class="button-info" style="color: #fff;">if you dont have an acount</p>
                 <button class="blue-div-button signup-button-blue-box">Sign Up</button>
