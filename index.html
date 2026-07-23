@@ -21,16 +21,46 @@
     <title>Login and signup</title>
 </head>
 
-<body>
+<body style="overflow: hidden;">
+        <!-- right top, background style-->
+    <div class="right-top-decorative-divs background-style-section"
+        style="height: 100vh; width: 100vw; position: absolute; top: -30%; right: -65%;">
+        <div class="background-style right-top-bigger-div"
+            style="padding-right: 40px; height: 630px; width: 630px; display: flex; justify-content: flex-end; align-items: top; background-color: rgba(131, 190, 219, 0.52); border-radius: 50%;">
+            <div class="background-style right-top-medium-div"
+                style="height: 75%; width: 75%; display: flex; justify-content: flex-end; align-items: top;  background-color: rgba(92, 127, 216, 0.36)">
+                <div class="background-style right-top-small-div"
+                    style="position: absolute; right: -10px; top: -20px; height: 75%; width: 75%; background-color: rgba(43, 104, 135, 0.36); border-radius: 50%;">
+
+                </div>
+            </div>
+        </div>
+    </div>
+        <!-- left bottom, background style-->
+    <div class="left-bottom-decorativ-divs background-style-section w-100 h-100 position-absolute"
+    style="bottom: -30%; left: -10%;">
+        <div class="background-style left-bottom-bigger-div"
+        style="height: 630px; width: 630px; display: flex; justify-content: flex-start; align-items: end; background-color: rgba(131, 219, 184, 0.49); border-radius: 50%;">
+            <div class="background-style left-bottom-medium-div"
+            style="height: 75%; width: 75%; display: flex; justify-content: flex-start; align-items: end; background-color: rgba(92, 216, 115, 0.23);">
+                <div class="background-style left-bottom-small-div"
+                style="height: 75%; width: 75%; background-color: rgba(43, 135, 103, 0.36); border-radius: 50%;">
+                   
+                </div>
+            </div>
+
+        </div>
+    </div>
+
     <!-- center, background -->
-    <div class="container background  position-relative"
-        style=" top:50%; transform: translateY(-50%); overflow: hidden; background-color: #ffffff; height: 554px; width: 875px; border: 1px solid #6FA8DCC7; box-shadow: 0px 0px 40px 20px #6FA8DC2E; border-radius: 10px; ">
+    <div class="container background  position-absolute "
+        style=" left: 50%; top:50%; transform: translatex(-50%) translateY(-50%); overflow: hidden; background-color: #ffffff; height: 554px; width: 875px; border: 1px solid #6FA8DCC7; box-shadow: 0px 0px 40px 20px #6FA8DC2E; border-radius: 10px; ">
 
         <!--login container-->
         <div class="left-container position-absolute d-flex justify-content-center align-items-center flex-column">
             <!--display off container-->
             <div class="h-100 w-100">
-                <form class="login-form d-flex align-items-center flex-column h-100 w-100">
+                <form class="login-form d-flex align-items-center flex-column h-100 w-100" novalidate>
                     <h1 class="fw-bold">Login</h1>
                     <!-- email input -->
                     <span class="txt-ajustment fw-bold w-100">Email
@@ -64,7 +94,7 @@
                         <a href="#" class="password-recovery">Forget your Password ?</a>
                     </div>
                     <!--submit button-->
-                    <button type="submit" class="login-button-submit">Login</button>
+                    <button type="submit" class="login-button-submit submit-button">Login</button>
 
                     <!--loggin and another loggin ways separator-->
                     <div class="separator" style="margin-bottom: 40px;">
@@ -92,7 +122,7 @@
             <!--display off container-->
             <div class="h-100 w-100">
                 <!--sign up form-->
-                <form class="login-form d-flex align-items-center flex-column h-100 w-100">
+                <form class="login-form d-flex align-items-center flex-column h-100 w-100" novalidate>
                     <h1 class="fw-bold">Sign Up</h1>
                     <!-- email input -->
                     <span class="txt-ajustment fw-bold w-100">Email
@@ -145,7 +175,8 @@
                         </div>
                     </div>
                     <!--submit button-->
-                    <button type="submit" class="login-button-submit" style="margin-top: 60px;">Sign Up</button>
+                    <button type="submit" class="login-button-submit submit-button" style="margin-top: 60px;">Sign
+                        Up</button>
                 </form>
             </div>
         </div>
@@ -169,9 +200,6 @@
 
         </div>
     </div>
-
-
-
 
     <script src="index.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"

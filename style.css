@@ -5,6 +5,15 @@
     box-sizing: border-box;
 }
 
+.background-style{
+    position: absolute;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    background: #6FA8DC;
+}
+
+
 .password-requirements li{
     list-style: none;
     color: #888;
@@ -61,6 +70,8 @@
 
 .off{
     display: none !important;
+    height: 0 !important;
+    width: 0 !important;
 }
 
 body{
@@ -78,15 +89,17 @@ h1{
 }
 
 .left-container{
-    top: 45px;
+    top: 40px;
     left: 40px;
     width: 347px;
+    height: auto;
 }
 
 .right-container{
-    top: 45px;
+    top: 40px;
     right: 40px;
     width: 347px;
+    height: auto;
 }
 
 .form-control:focus { 
@@ -95,28 +108,25 @@ h1{
     box-shadow: 0px 0px 10px -2px #00000040 !important;
 }
 
-.form-control{
-
-    box-shadow: 0px 0px 10px -5px #00000040;
-
-}
-
 .login-input{
     margin-top: 10px;
 }
 
 .container{
     padding: 0 !important;
+    height: auto;
 }
 
 .txt-ajustment{
     font-weight: 300;
     font-size: 15px;
+    margin-bottom: 5px;
 }
 
 .form-control{
+    box-shadow: 0px 0px 10px -5px #00000040;
     font-weight: 200;
-    font-size: 20px;
+    font-size: 15px;
     color: #000;
 }
 
@@ -164,6 +174,7 @@ h1{
     color: #0059FF;
     cursor:pointer;
     user-select: none;
+    font-weight: 200;
 }
 
 .password-recovery:hover{
@@ -178,7 +189,7 @@ h1{
     color: #4c00c5ab;
 }
 
-.login-button-submit{
+.submit-button{
     width: 180px;
     height: 55px;
     border-radius: 10px;
@@ -191,11 +202,11 @@ h1{
     font-size: 24px;
 }
 
-.login-button-submit:hover{
+.submit-button:hover{
     background: #68aef0;
 }
 
-.login-button-submit:active{
+.submit-button:active{
     -moz-transform: scale(0.98);
     -webkit-transform: scale(0.98);
     -o-transform: scale(0.98);
@@ -210,13 +221,19 @@ h1{
 }
 .remember-me-span, .password-recovery{
     font-weight: 400;
-    font-size: 15px;
+    font-size: 10px !important;
+}
+
+.remember-me-span{
+    display: flex;
+    align-items: center;
+    gap: 3px;
 }
 
 .txt-ajustment{
 font-weight: 300 !important;
 font-style: Light !important;
-font-size: 15px !important;
+font-size: 12px !important;
 }
 
 .img-blue-box{
@@ -230,14 +247,6 @@ font-size: 15px !important;
     padding: 5px;
     transform: translateX(0%);
     transition: 1s cubic-bezier(0.41, 0.01, 0, 0.98);
-}
-
-.left{
- 
-}
-
-.right{
-
 }
 
 .img-blue-box{
@@ -277,6 +286,7 @@ font-size: 15px !important;
 .blue-div-options{
     padding: 5px 70px;
     transition: 2s cubic-bezier(0.41, 0.01, 0, 0.98);
+    
 }
 
 .blue-div-button{
@@ -326,12 +336,17 @@ font-size: 15px !important;
     width: 50px;
 }
 
-.alternative-login:hover{
+.alternative-login:hover, .form-control:hover{
     box-shadow: 0px 0px 10px 1px #31414e88;
     border: 1px solid #8d8d8d;
 }
 
-.alternative-login:active{
+.alternative-login:active, .form-control:active{
     box-shadow: 0px 0px 10px 1px #83afd4af;
     border: 1px solid #000000;
+}
+
+.print-error{
+
+    border: 1px solid #ff4d4d;
 }
