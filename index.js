@@ -1,16 +1,41 @@
+// Blue div items
+const blueDiv = document.querySelector(".blue-container")
+// buttons
 const blueBoxLoginButton = document.querySelector(".login-button-blue-box");
 const blueBoxSignupButton = document.querySelector(".signup-button-blue-box");
-const blueDiv = document.querySelector(".blue-container")
+// Form items
+// Sections
 const login = document.querySelector(".login-section")
 const signup = document.querySelector(".signup-section")
 const loginForm = document.querySelector(".left-container")
 const signupForm = document.querySelector(".right-container")
-const loginPasswordInput = document.querySelector(".login-password");
-const loginPasswordEye = document.querySelector(".login-eye");
-const signupPasswordInput = document.querySelector(".signup-password");
-const signupPasswordEye = document.querySelector(".signup-password-eye");
+// Password and eye intems
 const signupConfirmPasswordInput = document.querySelector(".signup-confirm-password");
+const signupPasswordInput = document.querySelector(".signup-password");
+const loginPasswordInput = document.querySelector(".login-password");
 const signupConfirmPasswordEye = document.querySelector(".signup-confirm-password-eye");
+const signupPasswordEye = document.querySelector(".signup-password-eye");
+const loginPasswordEye = document.querySelector(".login-eye");
+// E-mail items
+const loginEmailInput = document.querySelector(".email-login-input");
+const signupEmailInput = document.querySelector(".email-signup-input");
+// Buttons
+const loginButton = document.querySelector(".login-button-submit");
+const signupButton = document.querySelector(".signup-button-submit");
+// ERROR mensages
+const signupEmailError = document.querySelector(".signup-email-error-message");
+const loginEmailError = document.querySelector(".login-email-error-message");
+const signupConfirmPasswordError = document.querySelector(".signup-confirm-password-error-message");
+const loginPasswordError = document.querySelector(".login-password-error-message");
+const signupPasswordError = document.querySelector(".signup-password-error-message")
+const signupPasswordRequirements = document.querySelector(".password-requieriments");
+// Requeriments separated
+const passwordLengthRequirement = document.querySelector(".req-length");
+const passwordUppercaseRequirement = document.querySelector(".req-uppercase");
+const passwordNumberRequirement = document.querySelector(".req-number");
+const passwordSpecialCharRequirement = document.querySelector(".req-special");
+//Adictional items
+const passwordRecoveryRememberMeDiv = document.querySelector(".remember-and-password-recovery")
 
 function hideAll() {
         login.classList.add("blue-transition-off");
@@ -23,7 +48,7 @@ function loginShow() {
         login.classList.remove("blue-transition-off");
         login.classList.add("blue-transition-on");
         signupForm.classList.remove("hide");
-        signupForm.classList.add("show"); 
+        signupForm.classList.add("show");
 }
 function signupShow() {
         signup.classList.remove("blue-transition-off");
@@ -31,10 +56,10 @@ function signupShow() {
         loginForm.classList.remove("hide");
         loginForm.classList.add("show");
 }
-        signup.classList.add("blue-transition-off");
-        loginForm.classList.add("hide");
+signup.classList.add("blue-transition-off");
+loginForm.classList.add("hide");
 
-// move to show the login form
+// Move to show the login form
 
 blueBoxLoginButton.addEventListener("click", () => {
 
@@ -53,7 +78,7 @@ blueBoxLoginButton.addEventListener("click", () => {
         }, 1000);
 });
 
-// move to show the signup form
+// Move to show the signup form
 
 blueBoxSignupButton.addEventListener("click", () => {
 
@@ -72,42 +97,116 @@ blueBoxSignupButton.addEventListener("click", () => {
         }, 1000);
 });
 
-//login password eye toggle
+// Login password eye toggle
 loginPasswordEye.addEventListener("click", () => {
 
         if (loginPasswordInput.type === "password") {
                 loginPasswordInput.type = "text";
                 loginPasswordEye.classList.remove("bi-eye-slash");
                 loginPasswordEye.classList.add("bi-eye");
-        }else {
+        } else {
                 loginPasswordInput.type = "password";
                 loginPasswordEye.classList.remove("bi-eye");
                 loginPasswordEye.classList.add("bi-eye-slash");
         }
 },)
-//signup password eye toggle
+// Signup password eye toggle
 signupPasswordEye.addEventListener("click", () => {
 
         if (signupPasswordInput.type === "password") {
                 signupPasswordInput.type = "text";
                 signupPasswordEye.classList.remove("bi-eye-slash");
                 signupPasswordEye.classList.add("bi-eye");
-        }else {
+        } else {
                 signupPasswordInput.type = "password";
                 signupPasswordEye.classList.remove("bi-eye");
                 signupPasswordEye.classList.add("bi-eye-slash");
         }
 },)
-//signup confirm password eye toggle
+// Signup confirm password eye toggle
 signupConfirmPasswordEye.addEventListener("click", () => {
 
         if (signupConfirmPasswordInput.type === "password") {
                 signupConfirmPasswordInput.type = "text";
                 signupConfirmPasswordEye.classList.remove("bi-eye-slash");
                 signupConfirmPasswordEye.classList.add("bi-eye");
-        }else {
+        } else {
                 signupConfirmPasswordInput.type = "password";
                 signupConfirmPasswordEye.classList.remove("bi-eye");
                 signupConfirmPasswordEye.classList.add("bi-eye-slash");
         }
 },)
+
+// E-mail signup validation
+
+signupButton.addEventListener("click", () => {
+        const emailValue = signupEmailInput.value;
+        if (!emailValue.includes("@") || !emailValue.includes(".com")) {
+                signupEmailError.classList.remove("hide");
+        } else {
+                signupEmailError.classList.add("hide");
+        }
+
+        if (signupPasswordInput.value !== "" && (signupPasswordInput.value.length < 8 || !/[A-Z]/.test(signupPasswordInput.value) || !/[0-9]/.test(signupPasswordInput.value) || !/[!@#$%^&*(),.?":{}|<>]/.test(signupPasswordInput.value))) {
+                signupPasswordRequirements.classList.remove("hide"); 
+        } else {
+                signupPasswordRequirements.classList.add("hide");
+        }
+
+        if (signupPasswordInput.value.length < 8) {
+                passwordLengthRequirement.classList.add("invalid");
+        } else {
+                passwordLengthRequirement.classList.remove("invalid")
+        }
+        if (!/[A-Z]/.test(signupPasswordInput.value)) {
+                passwordUppercaseRequirement.classList.add("invalid");
+        } else {
+                passwordUppercaseRequirement.classList.remove("invalid")
+        }
+        if (!/[0-9]/.test(signupPasswordInput.value)) {
+                passwordNumberRequirement.classList.add("invalid")
+        } else {
+                passwordNumberRequirement.classList.remove("invalid")
+        }
+        if (!/[!@#$%^&*(),.?":{}|<>]/.test(signupPasswordInput.value)) {
+                passwordSpecialCharRequirement.classList.add("invalid")
+        } else {
+                passwordSpecialCharRequirement.classList.remove("invalid")
+        }
+        if (signupPasswordInput.value === "") {
+                signupPasswordError.classList.remove("hide")
+        } else {
+                signupPasswordError.classList.add("hide")
+        }
+
+        if (signupPasswordInput.value !== signupConfirmPasswordInput.value) {
+                signupConfirmPasswordError.classList.remove("hide");        
+        } else {
+                signupConfirmPasswordError.classList.add("hide");        
+        }
+
+
+});
+
+
+loginButton.addEventListener("click", () => {
+        const emailValue = loginEmailInput.value;
+
+        if (!emailValue.includes("@") || !emailValue.includes(".com")) {
+                loginEmailError.classList.remove("hide");
+        } else {
+                loginEmailError.classList.add("hide");
+        }
+
+        if (loginPasswordInput.value === "") {
+                loginPasswordError.classList.remove("hide")
+                passwordRecoveryRememberMeDiv.style.paddingTop= "10px";
+        } else if (loginPasswordInput.value !== "") {
+                loginPasswordError.classList.add("hide")
+                passwordRecoveryRememberMeDiv.style.paddingTop= "0px";
+        } else{
+                loginPasswordError.classList.add("hide")
+                passwordRecoveryRememberMeDiv.style.paddingTop= "0px";
+        }
+
+});

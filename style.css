@@ -13,6 +13,13 @@
     background: #6FA8DC;
 }
 
+.error-message{
+    color: #ff4d4d;
+    font-size: 12px;
+    font-weight: 400;
+    margin-left: 2px;
+    margin-top: 1px;
+}
 
 .password-requirements li{
     list-style: none;
@@ -24,7 +31,7 @@
 }
 
 /*password requeriments invalid*/
-.password-requirements li.invalid{
+.invalid{
     color: #ff4d4d;
 }
 
@@ -55,11 +62,12 @@
     opacity: 1;
 }
 
-
 .hide{
     transition: 0.3s cubic-bezier(0.41, 0.01, 0, 0.98);
     pointer-events: none;
     opacity: 0;
+    overflow: hidden;
+    max-height: 0;
 }
 
 .show{
@@ -321,7 +329,7 @@ font-size: 12px !important;
     padding-left: 5px;
     font-size: 10px;
     margin-bottom: 200px;
-    transition: all 0.2s cubic-bezier(0, 1.17, 0.47, 0.99);
+    transition: max-height 0.2s cubic-bezier(0, 1.17, 0.47, 0.99);
 }
 
 .password-requieriments p{
