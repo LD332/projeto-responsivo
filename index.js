@@ -36,6 +36,11 @@ const passwordNumberRequirement = document.querySelector(".req-number");
 const passwordSpecialCharRequirement = document.querySelector(".req-special");
 //Adictional items
 const passwordRecoveryRememberMeDiv = document.querySelector(".remember-and-password-recovery")
+//forms
+const loginsubmi = document.querySelector(".login-form");
+const signupsubmit = document.querySelector(".signup-form");
+
+
 
 function hideAll() {
         login.classList.add("blue-transition-off");
@@ -139,74 +144,101 @@ signupConfirmPasswordEye.addEventListener("click", () => {
 
 // E-mail signup validation
 
-signupButton.addEventListener("click", () => {
-        const emailValue = signupEmailInput.value;
-        if (!emailValue.includes("@") || !emailValue.includes(".com")) {
-                signupEmailError.classList.remove("hide");
+signupsubmit.addEventListener("submit", (event) => {
+
+        let signupEmail = false
+        let signupPassword = false
+        let signupPasswordConfirmation = false
+
+                const emailValue = signupEmailInput.value;
+                // signup email confirmation
+                if (!emailValue.includes("@") || !emailValue.includes(".com")) {
+                        signupEmailError.classList.remove("hide");
+                        signupEmail = false
+                } else {
+                        signupEmailError.classList.add("hide");
+                        signupEmail = true;
+                }
+                //signup passowrd confirmation
+                if (signupPasswordInput.value !== "" && (signupPasswordInput.value.length < 8 || !/[A-Z]/.test(signupPasswordInput.value) || !/[0-9]/.test(signupPasswordInput.value) || !/[!@#$%^&*(),.?":{}|<>]/.test(signupPasswordInput.value))) {
+                        signupPasswordRequirements.classList.remove("hide");
+                        signupPassword = false
+                } else {
+                        signupPasswordRequirements.classList.add("hide");
+                        signupPassword = true
+                }
+                // signup passowrd credential validation
+                if (signupPasswordInput.value.length < 8) {
+                        passwordLengthRequirement.classList.add("invalid");
+                } else {
+                        passwordLengthRequirement.classList.remove("invalid")
+                }
+                if (!/[A-Z]/.test(signupPasswordInput.value)) {
+                        passwordUppercaseRequirement.classList.add("invalid");
+                } else {
+                        passwordUppercaseRequirement.classList.remove("invalid")
+                }
+                if (!/[0-9]/.test(signupPasswordInput.value)) {
+                        passwordNumberRequirement.classList.add("invalid")
+                } else {
+                        passwordNumberRequirement.classList.remove("invalid")
+                }
+                if (!/[!@#$%^&*(),.?":{}|<>]/.test(signupPasswordInput.value)) {
+                        passwordSpecialCharRequirement.classList.add("invalid")
+                } else {
+                        passwordSpecialCharRequirement.classList.remove("invalid")
+                }
+                if (signupPasswordInput.value === "") {
+                        signupPasswordError.classList.remove("hide")
+                } else {
+                        signupPasswordError.classList.add("hide")
+                }
+                // signup confirm password validation 
+                if (signupPasswordInput.value !== signupConfirmPasswordInput.value) {
+                        signupConfirmPasswordError.classList.remove("hide");
+                        signupPasswordConfirmation = false
+                } else {
+                        signupConfirmPasswordError.classList.add("hide");
+                        signupPasswordConfirmation = true
+                }
+
+        if (signupEmail === false || signupPassword === false || signupPasswordConfirmation === false) {
+                event.preventDefault();
         } else {
-                signupEmailError.classList.add("hide");
+                loginForm.submit();
         }
 
-        if (signupPasswordInput.value !== "" && (signupPasswordInput.value.length < 8 || !/[A-Z]/.test(signupPasswordInput.value) || !/[0-9]/.test(signupPasswordInput.value) || !/[!@#$%^&*(),.?":{}|<>]/.test(signupPasswordInput.value))) {
-                signupPasswordRequirements.classList.remove("hide"); 
+})
+
+loginsubmi.addEventListener("submit", (event) => {
+
+        let loginEmail = false
+        let loginPassword = false;
+
+                const emailValue = loginEmailInput.value;
+
+                if (!emailValue.includes("@") || !emailValue.includes(".com")) {
+                        loginEmailError.classList.remove("hide");
+                        loginEmail = false
+                } else {
+                        loginEmailError.classList.add("hide");
+                        loginEmail = true
+                }
+
+                if (loginPasswordInput.value === "") {
+                        loginPasswordError.classList.remove("hide");
+                        passwordRecoveryRememberMeDiv.style.paddingTop = "13px";
+                        loginPassword = false;
+                } else {
+                        loginPasswordError.classList.add("hide")
+                        passwordRecoveryRememberMeDiv.style.paddingTop = "0px";
+                        loginPassword = true;
+                }
+
+        if (loginEmail === false || loginPassword === false) {
+                event.preventDefault();
         } else {
-                signupPasswordRequirements.classList.add("hide");
+                loginForm.submit();
         }
 
-        if (signupPasswordInput.value.length < 8) {
-                passwordLengthRequirement.classList.add("invalid");
-        } else {
-                passwordLengthRequirement.classList.remove("invalid")
-        }
-        if (!/[A-Z]/.test(signupPasswordInput.value)) {
-                passwordUppercaseRequirement.classList.add("invalid");
-        } else {
-                passwordUppercaseRequirement.classList.remove("invalid")
-        }
-        if (!/[0-9]/.test(signupPasswordInput.value)) {
-                passwordNumberRequirement.classList.add("invalid")
-        } else {
-                passwordNumberRequirement.classList.remove("invalid")
-        }
-        if (!/[!@#$%^&*(),.?":{}|<>]/.test(signupPasswordInput.value)) {
-                passwordSpecialCharRequirement.classList.add("invalid")
-        } else {
-                passwordSpecialCharRequirement.classList.remove("invalid")
-        }
-        if (signupPasswordInput.value === "") {
-                signupPasswordError.classList.remove("hide")
-        } else {
-                signupPasswordError.classList.add("hide")
-        }
-
-        if (signupPasswordInput.value !== signupConfirmPasswordInput.value) {
-                signupConfirmPasswordError.classList.remove("hide");        
-        } else {
-                signupConfirmPasswordError.classList.add("hide");        
-        }
-
-
-});
-
-
-loginButton.addEventListener("click", () => {
-        const emailValue = loginEmailInput.value;
-
-        if (!emailValue.includes("@") || !emailValue.includes(".com")) {
-                loginEmailError.classList.remove("hide");
-        } else {
-                loginEmailError.classList.add("hide");
-        }
-
-        if (loginPasswordInput.value === "") {
-                loginPasswordError.classList.remove("hide")
-                passwordRecoveryRememberMeDiv.style.paddingTop= "10px";
-        } else if (loginPasswordInput.value !== "") {
-                loginPasswordError.classList.add("hide")
-                passwordRecoveryRememberMeDiv.style.paddingTop= "0px";
-        } else{
-                loginPasswordError.classList.add("hide")
-                passwordRecoveryRememberMeDiv.style.paddingTop= "0px";
-        }
-
-});
+})
