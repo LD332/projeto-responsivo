@@ -99,15 +99,17 @@ h1{
 .left-container{
     top: 40px;
     left: 40px;
-    width: 347px;
+    width: 50%;
     height: auto;
+    padding-right: 75px;
 }
 
 .right-container{
     top: 40px;
     right: 40px;
-    width: 347px;
+    width: 50%;
     height: auto;
+    padding-left:75px;
 }
 
 .form-control:focus { 
@@ -245,8 +247,8 @@ font-size: 12px !important;
 }
 
 .img-blue-box{
-    width: 343px;
-    height: 302px;
+    width: 130%;
+    height: auto;
 }
 
 .blue-container{
@@ -259,6 +261,7 @@ font-size: 12px !important;
 
 .img-blue-box{
     margin-bottom: 10px;
+    width: 100% !important;
 }
 
 .button-info{
@@ -266,6 +269,7 @@ font-size: 12px !important;
     font-weight: 200;
     font-size: 13px;
     margin: 0;
+    margin-bottom: -3px !important;
 }
 
 .learn-more-link{
@@ -273,7 +277,7 @@ font-size: 12px !important;
     text-decoration: none;
     font-weight: 300;
     font-style: Italic;
-    font-size: 15px;
+    font-size: 13px;
     cursor: pointer !important;
     transition: all 0.2s cubic-bezier(0, 1.17, 0.47, 0.99);
 }
@@ -288,7 +292,11 @@ font-size: 12px !important;
 .learn-more-link:active{
     color: #bdbdbd;
     text-shadow: 0px 0px 0px;
+    font-size: 13px !important;
+}
 
+.learn-more-link:visited{
+    color: #6d6d6d;
 }
 
 .blue-div-options{
@@ -358,3 +366,58 @@ font-size: 12px !important;
 
     border: 1px solid #ff4d4d;
 }
+
+.button-changer-text{
+    font-size: 13px !important;
+}
+
+.signup-button-changer-text{
+    margin-top: 9px;
+}
+
+.loggin-button-changer-text{
+    margin-bottom: 10px;
+}
+
+.loggin-text{
+    margin-bottom: 10px !important;
+}
+
+@media screen and (min-aspect-ratio: 19/9) {
+    
+    .big-div{
+        height: 525px !important;
+        width: 750px !important;
+    }
+
+    h1{
+        margin-bottom: 20px !important;
+    }
+
+    .pass_word_div{
+        margin: 0.5rem !important;
+    }
+
+    .loggin-text{
+        font-size: 10px !important;
+    }
+
+    .submit-button{
+        width: 150px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .blue-div-button{
+        width: 150px;
+        height: 50px;
+        font-size: 20px !important;
+        margin-top: ;
+    }
+
+    .signup-button-changer-text{
+    margin-top: 43px;
+}
+
+}
+
